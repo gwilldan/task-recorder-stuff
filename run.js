@@ -1,3 +1,4 @@
+import "./src/errors.js"; // first, so it catches errors from every other module
 import { writeFile, mkdir, rm } from "node:fs/promises";
 import cfg from "./config.js";
 import { writeCsv } from "./src/csv.js";

@@ -3,12 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "diagnose": "node scripts/diagnose.js",
-    "sample": "node scripts/bench.js sample",
-    "bench": "node scripts/bench.js",
-    "start": "node run.js",
+    "diagnose": "node --import ./src/errors.js scripts/diagnose.js",
+    "sample": "node --import ./src/errors.js scripts/bench.js sample",
+    "bench": "node --import ./src/errors.js scripts/bench.js",
+    "start": "node --import ./src/errors.js run.js",
     "verify": "npm start && npm start -- out/run2 && cmp out/scores.csv out/run2/scores.csv && echo \"scores.csv: byte-identical\"",
-    "test": "node --test test/*.test.js"
+    "test": "node --test --import ./src/errors.js --test-reporter=./test/reporter.js test/*.test.js"
   },
   "dependencies": {
     "dotenv": "17.4.2",

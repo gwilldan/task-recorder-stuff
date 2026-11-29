@@ -2,6 +2,7 @@
 //   npm run sample              100 addresses: single calls vs JSON-RPC batch vs multicall
 //   npm run bench [-- --paced]  1,000 addresses: viem default vs chunk size x concurrency
 // Unpaced by default, to expose 429s. --paced runs through the pacer.
+import "../src/errors.js"; // first, so it catches errors from every other module
 import cfg from "../config.js";
 import { loadAddresses } from "../src/normalize.js";
 import { makeClient, readBalances } from "../src/rpc.js";

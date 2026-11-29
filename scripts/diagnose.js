@@ -1,5 +1,6 @@
 // The old approach on a 200-row slice of the raw file: one call per read,
 // sequential, no validation, no retries, Number maths, "latest". Shows what breaks.
+import "../src/errors.js"; // first, so it catches errors from every other module
 import cfg from "../config.js";
 import { readColumn } from "../src/csv.js";
 import { makeClient } from "../src/rpc.js";

@@ -87,6 +87,7 @@ export async function readBalances(
   const calls = buildCalls(addrs),
     chunks = [],
     results = [];
+    
   for (let i = 0; i < calls.length; i += chunkSize)
     chunks.push(calls.slice(i, i + chunkSize));
 
