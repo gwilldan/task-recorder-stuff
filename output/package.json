@@ -1,0 +1,19 @@
+{
+  "name": "airdrop-point-maker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "diagnose": "node scripts/diagnose.js",
+    "sample": "node scripts/bench.js sample",
+    "bench": "node scripts/bench.js grid",
+    "paced": "node scripts/bench.js paced",
+    "start": "node run.js",
+    "spot-check": "bash scripts/spot-check.sh",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "17.4.2",
+    "papaparse": "5.7.1",
+    "viem": "2.57.18"
+  }
+}
