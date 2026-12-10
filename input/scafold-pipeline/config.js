@@ -8,7 +8,7 @@ export default {
   input: "../raw-addresses.csv",
   rpcUrl: process.env.INFURA_URL,
 
-  // Every read happens at this finalized block, so two runs give the same answer.
+  // Every read happens at this pinned block, so two runs give the same answer.
   block: 26596500n,
 
   // points = min(balance, cap) * multiplier, and 0 below min. Units are whole tokens.

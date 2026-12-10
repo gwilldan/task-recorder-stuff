@@ -12,10 +12,13 @@ const transport = http(cfg.rpcUrl, { retryCount: 0 });
 const client = createPublicClient({ chain: mainnet, transport });
 let failed = 0;
 let wrongAsNumber = 0;
+let n = 0
 
 const start = performance.now();
 for (const address of slice) {
+  n++
   try {
+    console.log(`Fetching for address: ${address} || \t ${n} of ${slice.length}`,)
     const wei = await client.getBalance({ address }); // "latest": a new answer every run
     if (BigInt(Number(wei)) !== wei) wrongAsNumber++; // Number is exact only up to 2^53
   } catch {

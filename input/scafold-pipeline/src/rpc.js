@@ -22,17 +22,7 @@ export function makeClient({ paced = true, batch = false } = {}) {
   }
 
   // instantiate transport and return public client and stats
-  // const transport = http(cfg.rpcUrl, {
-  //   batch,
-  //   onFetchRequest: onRequest,
-  //   onFetchResponse: (res) => {
-  //     if (res.status === 429) stats.rateLimited++;
-  //   },
-  //   retryCount: paced ? cfg.retryCount : 0,
-  //   retryDelay: cfg.retryDelay,
-  //   timeout: cfg.timeout,
-  // });
-  // return { client: createPublicClient({ chain: mainnet, transport }), stats };
+
 }
 
 const abi = parseAbi([
@@ -67,29 +57,6 @@ export async function readBalances(
   let next = 0; 
 
   // work on the workers
-  // async function worker() {
-  //   while (next < chunks.length) {
-  //     const i = next++; 
-
-  //     done[i] = await client.multicall({
-  //       contracts: chunks[i],
-  //       allowFailure: true,
-  //       blockNumber: cfg.block,
-  //       batchSize,
-  //     });
-
-  //     const bad = done[i].filter((r) => r.status === "failure").length;
-  //     console.log(`  chunk ${i + 1}/${chunks.length}: ${bad} failed`);
-  //   }
-  // }
-  // await Promise.all(Array.from({ length: concurrency }, worker));
-
-  // const results = done.flat();
-  // const failed = [];
-  // results.forEach((r, i) => {
-  //   if (r.status === "failure")
-  //     failed.push([calls[i].wallet, calls[i].symbol, r.error.shortMessage]);
-  // });
 
   const n = cfg.tokens.length;
   const balances = wallets.map((_, w) =>
